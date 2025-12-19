@@ -1,0 +1,58 @@
+.game{
+       background:url("1.jpg") ;
+       min-height: 45vh;
+       max-width: 1500px;
+       padding: 20px;
+       margin: 0 auto;
+}
+
+
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  
+  grid-gap: 5px;
+  text-align: center;
+  height: 400px;
+  margin: 20px auto;
+}
+
+.block {
+ 
+  height: 30px;
+  background-color: #ccc;
+  border: 1px solid #999;
+  text-align: center;
+  line-height: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.score {
+  margin-top: 20px;
+  width:200px;
+  padding:10px;
+  border:1px solid red;
+  color:yellow;
+
+}
+
+button {
+  margin-top: 10px;
+}
+.target {
+  margin-top: 20px;
+  width:200px;
+  padding:10px;
+  border:1px solid red;
+   color:yellow;
+}
+.lifes {
+  margin-top: 20px;
+  width:200px;
+  padding:10px;
+  border:1px solid red;
+   color: yellow;
+}

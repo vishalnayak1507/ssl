@@ -1,0 +1,68 @@
+\documentclass{article}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage[nomarkers,nofiglist,notablist]{endfloat}
+
+\title{WEB \\CODING GAME}
+\author{ MALOTH VISHAL NAYAK}
+\date{\today}
+
+\begin{document}
+\maketitle
+\clearpage
+\tableofcontents
+
+\section{Description of Project}
+My game is like playing cricket in a minesweeper where we can click 
+only one block at a time and only once, so that we can assign a random score 
+to each block and allocate fielders and power-ups in the grid at random positions.
+I also developed separate indices for fielder and powerups so no overlaping between them. I also developed a new game button, a score displaying box,target box,no of lifes remaining box. 
+It is a single player game but I have set  random target , 3 lifes to player, some challenges type achivements ( score x no of fours/sixes).If player score is greate than win or loss if score does not cross until lifes are completed
+.
+
+\section{Implementation}
+Initially, I understood the\cite{minesweepergame} what's going on in the game, then I came to a conclusion that
+to develop a grid (i.e n*n) then indices given to all blocks in grid. Then fielders and powerups are allocated randomly.
+I developed a disable option because after clicking one block once then it should disable property of clicking it again.
+\section{Customization}
+\subsection{Grid Reading}{\ref{gridSize}}
+The basic code I developed is a $6 \times 6$ grid. Now I customized it as an $n \times n$ grid by reading a value from the player and adding the following line of code in JavaScript:
+\begin{verbatim}
+gameGrid.style.setProperty('--n', gridSize);
+\end{verbatim}
+In the CSS code, I added the following properties:
+\begin{verbatim}
+grid-template-columns: repeat(var(--n), 1fr);
+grid-template-rows: repeat(var(--n), 1fr);
+\end{verbatim}
+These properties set the grid to be an $n \times n$ grid\ref{gridformation}
+
+\subsection{Random Score}
+To generate a random score between a minimum limit and a maximum limit, you can use the following formula:
+\begin{verbatim}
+Math.floor(Math.random() * (maxlimit - minlimit + 1)) + minlimit
+\end{verbatim}
+
+\subsection{Powerups Allocation}
+Each block can have one of three properties: power-up block, fielder block, or normal block. To handle power, you can define an array that contains objects, where each object represents a property. For example, you can define an array called \texttt{powerUps} with objects for double scoring and revealing fielder positions.
+\subsection{playSound}
+each block has a different audio: if powerUps comes then a audio,if the block has fielder then a audio,if the block is normal then a audio will play.
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=1.5]{img.png}
+    \caption{gridSize}\label{gridSize}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=1.5]{img2.png}
+    \caption{gridformation}\label{gridformation}
+\end{figure}
+
+  
+
+\bibliographystyle{plain}
+\bibliography{report}
+\end{document}
